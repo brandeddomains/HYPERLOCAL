@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangaon Land Record | Banglarbhumi Khatian, Plot, Mutation Guide</title>
+<meta name="description" content="Complete step-by-step guide to check land records online in Bangaon — Banglarbhumi khatian, plot daag, mutation status, mouza list, Bengali land glossary.">
+<link rel="stylesheet" href="css/design.css">
+<style>
+.hero-split { display:grid; grid-template-columns:1fr 340px; gap:2.5rem; align-items:center; }
+@media(max-width:860px){ .hero-split { grid-template-columns:1fr; } .hero-stat-box { display:none; } }
+
+.hero-stat-box {
+  background: rgba(255,255,255,0.06); backdrop-filter:blur(20px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-xl);
+  padding: 1.5rem; animation: fadeInUp 0.6s 0.4s ease both;
+}
+.hstat-row {
+  display:flex; align-items:center; gap:1rem; padding:0.9rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hstat-row:last-child { border-bottom:none; }
+.hstat-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--gold-light); }
+.hstat-label { font-size:0.75rem; color:rgba(255,255,255,0.5); }
+
+.convert-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:600px){ .convert-row { grid-template-columns:1fr; } }
+
+.mouza-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:0.6rem;
+}
+.mouza-chip {
+  background: white; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-md); padding: 0.65rem 1rem;
+  font-size: 0.82rem; font-weight: 600; color: var(--ink);
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: var(--ease); cursor: default;
+}
+.mouza-chip:hover { border-color: rgba(212,80,10,0.25); background: rgba(212,80,10,0.04); }
+
+.gloss-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap:0.85rem; }
+.gloss-card {
+  background: white; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-md); padding: 1.1rem 1.25rem;
+  transition: var(--ease);
+}
+.gloss-card:hover { border-color:rgba(212,80,10,0.2); box-shadow:var(--shadow-sm); }
+.gloss-term { font-size:1rem; font-weight:800; color:var(--saffron); font-family:'Playfair Display',serif; margin-bottom:0.35rem; }
+.gloss-bangla { font-size:0.8rem; color:var(--ink-light); font-style:italic; margin-bottom:0.35rem; }
+.gloss-def { font-size:0.8rem; color:var(--ink); line-height:1.55; }
+
+.compare-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:600px){ .compare-cards { grid-template-columns:1fr; } }
+.compare-card {
+  border-radius: var(--radius-md); padding: 1.5rem; border: 2px solid;
+}
+.compare-card.rs { border-color:rgba(212,80,10,0.3); background:rgba(212,80,10,0.04); }
+.compare-card.lr { border-color:rgba(27,67,50,0.3); background:rgba(27,67,50,0.04); }
+.compare-card h4 { font-size:0.95rem; font-weight:800; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.4rem; }
+.compare-card.rs h4 { color:var(--saffron); }
+.compare-card.lr h4 { color:var(--forest); }
+.compare-card ul { padding-left:1.2rem; display:flex; flex-direction:column; gap:0.4rem; }
+.compare-card ul li { font-size:0.82rem; color:var(--ink-mid); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item"><span class="dot"></span>Banglarbhumi.gov.in — Official Land Records Portal</div>
+      <div class="topbar-item">BL&LRO Bangaon | Mon–Fri 10:30–17:00</div>
+    </div>
+    <div class="topbar-right" id="topTime">Loading...</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Bangaon<span>Info</span><sup>WB</sup></a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="land-record.html" class="nav-link active">🗺️ Land Record</a>
+      <a href="wbsedcl.html" class="nav-link">⚡ WBSEDCL</a>
+      <a href="calculator.html" class="nav-link">🧮 Calculators</a>
+    </div>
+    <a href="https://banglarbhumi.gov.in" target="_blank" class="nav-cta">Go to Banglarbhumi ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-split">
+      <div>
+        <div class="hero-eyebrow">🗺️ Banglarbhumi · North 24 Parganas</div>
+        <h1>Land Records<br><em>Made Simple</em></h1>
+        <p class="hero-sub">জমির রেকর্ড, খতিয়ান, দাগ নম্বর — সহজ গাইড।<br><strong>Khatian, Plot info, Mutation & Mouza</strong> — everything explained step-by-step for Bangaon.</p>
+        <div class="hero-actions">
+          <a href="https://banglarbhumi.gov.in" target="_blank" class="btn-hero btn-hero-primary">🌐 Open Banglarbhumi Portal</a>
+          <a href="#mutation" class="btn-hero btn-hero-secondary">🔄 Mutation Guide</a>
+        </div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hstat-row"><div><div class="hstat-num">17,000+</div><div class="hstat-label">Mouzas across West Bengal</div></div></div>
+        <div class="hstat-row"><div><div class="hstat-num">Free</div><div class="hstat-label">RoR view online — no fees</div></div></div>
+        <div class="hstat-row"><div><div class="hstat-num">30 Days</div><div class="hstat-label">Mutation processing time</div></div></div>
+        <div class="hstat-row"><div><div class="hstat-num">BL&LRO</div><div class="hstat-label">Block Land & Reforms Office</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-icon">📋</span><div><div class="stat-num">Khatian</div><div class="stat-label">Record of Rights (RoR)</div></div></div>
+    <div class="stat-item"><span class="stat-icon">📍</span><div><div class="stat-num">Daag</div><div class="stat-label">Plot number in mouza</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🔄</span><div><div class="stat-num">Mutation</div><div class="stat-label">নামজারি — Owner change</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🗺️</span><div><div class="stat-num">Mouza</div><div class="stat-label">Smallest revenue unit</div></div></div>
+  </div>
+</div>
+
+<main>
+<div class="section">
+
+  <div class="alert alert-success reveal"><span class="alert-icon">✅</span><div>Direct link to check land records: <a href="https://banglarbhumi.gov.in" target="_blank" style="color:var(--forest);font-weight:700">banglarbhumi.gov.in</a> — Follow our guide below to navigate it easily.</div></div>
+
+  <!-- TABS -->
+  <div class="tab-strip reveal">
+    <button class="tab-btn active" onclick="showTab('khatian',this)">📋 Khatian / RoR</button>
+    <button class="tab-btn" onclick="showTab('plot',this)">📍 Plot Info</button>
+    <button class="tab-btn" onclick="showTab('mutation',this)" id="mutationTabBtn">🔄 Mutation</button>
+    <button class="tab-btn" onclick="showTab('mouza',this)">🗺️ Mouza List</button>
+    <button class="tab-btn" onclick="showTab('glossary',this)">📖 Glossary</button>
+  </div>
+
+  <!-- KHATIAN -->
+  <div class="tab-pane active" id="tab-khatian">
+    <div class="tool-card reveal">
+      <div class="tool-card-title"><span class="icon-badge">📋</span>How to Check Khatian / Record of Rights (RoR)</div>
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span>Khatian (খতিয়ান) is the Record of Rights — it lists all land parcels owned by a person, their area, classification, and legal encumbrances.</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Open Banglarbhumi Portal</strong><span>Go to <a href="https://banglarbhumi.gov.in" target="_blank">banglarbhumi.gov.in</a> — works best on Chrome or Firefox desktop.</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Click "Citizen Services" → "Know Your Property"</strong><span>From the top menu select "Citizen Services", then click "Know Your Property" from the dropdown.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Select District, Block & Mouza</strong><span>Choose: <strong>District = North 24 Parganas</strong> → <strong>Block = Bangaon / Gaighata / Swarupnagar</strong> → then select your Mouza from the list.</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Choose RS or LR Khatian & Enter Number</strong><span>RS = Revisional Settlement (older survey), LR = Land Reform (current records). Enter your khatian number.</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>View & Download RoR Free</strong><span>Your Record of Rights displays instantly — free to view. For certified copy, apply at BL&LRO with fees of ₹50–150.</span></div></div>
+      </div>
+    </div>
+    <div class="compare-cards reveal">
+      <div class="compare-card rs">
+        <h4>🟠 RS Khatian — Revisional Settlement</h4>
+        <ul>
+          <li>Based on older British-era land survey</li>
+          <li>Shows historical ownership records</li>
+          <li>Used as reference for mutation</li>
+          <li>Prefixed as "RS" before the number</li>
+          <li>May not reflect current owner</li>
+        </ul>
+      </div>
+      <div class="compare-card lr">
+        <h4>🟢 LR Khatian — Land Reform</h4>
+        <ul>
+          <li>Current, updated records post Land Reform Act</li>
+          <li>Shows present registered owner (Raiyat)</li>
+          <li>Used for all legal transactions</li>
+          <li>Most important type for practical use</li>
+          <li>Updated after every successful mutation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aff-banner reveal">
+      <div class="aff-icon">🏠</div>
+      <div class="aff-text">
+        <strong>Planning to buy property in Bangaon area?</strong>
+        <span>Compare home loan rates from SBI, HDFC, PNB & 20+ banks. Check eligibility in 2 minutes — free.</span>
+      </div>
+      <a href="https://www.paisabazaar.com/home-loan/" target="_blank" class="aff-btn">Compare Loan Rates →</a>
+    </div>
+  </div>
+
+  <!-- PLOT -->
+  <div class="tab-pane" id="tab-plot">
+    <div class="tool-card reveal">
+      <div class="tool-card-title"><span class="icon-badge">📍</span>Search by Plot / Daag Number</div>
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span>Daag (দাগ) is the unique plot number assigned to every piece of land within a mouza. Multiple plots can be under one khatian.</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Open banglarbhumi.gov.in → Know Your Property</strong><span>Go to <a href="https://banglarbhumi.gov.in" target="_blank">banglarbhumi.gov.in</a> → Citizen Services → Know Your Property</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Switch to "Plot Wise" Tab</strong><span>The search form has two modes — click "Plot Wise" tab instead of "Khatian Wise"</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Select District → Block → Mouza → Enter Plot No.</strong><span>Select North 24 Parganas → your block → mouza, then type the daag (plot) number</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>View Owner, Area & Classification</strong><span>Results show: owner name (Raiyat), total area in decimal/bigha, classification, and linked khatian number</span></div></div>
+      </div>
+    </div>
+
+    <!-- AREA CONVERTER -->
+    <div class="tool-card reveal" style="margin-top:1.5rem">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,var(--forest),var(--forest-mid))">📐</span>Land Area Converter — WB Units</div>
+      <div class="convert-row">
+        <div>
+          <div class="form-group">
+            <label class="form-label">Enter Value</label>
+            <input type="number" id="cv-val" class="form-control" placeholder="e.g. 1.5" oninput="doConvert()" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">From Unit</label>
+            <select id="cv-unit" class="form-control" onchange="doConvert()">
+              <option value="bigha">Bigha (WB)</option>
+              <option value="katha">Katha</option>
+              <option value="decimal">Decimal / Shotok</option>
+              <option value="sqft">Square Feet</option>
+              <option value="sqm">Square Meter</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-panel show" id="cv-result">
+          <div class="result-row"><div class="result-label">Bigha (WB)</div><div class="result-value" id="cv-bigha">—</div></div>
+          <div class="result-row"><div class="result-label">Katha</div><div class="result-value" id="cv-katha">—</div></div>
+          <div class="result-row"><div class="result-label">Decimal / Shotok</div><div class="result-value" id="cv-dec">—</div></div>
+          <div class="result-row"><div class="result-label">Square Feet</div><div class="result-value" id="cv-sqft">—</div></div>
+          <div class="result-row highlight"><div class="result-label">Square Meter</div><div class="result-value" id="cv-sqm">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUTATION -->
+  <div class="tab-pane" id="tab-mutation" id="mutation">
+    <div class="tool-card reveal">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,var(--forest),var(--forest-mid))">🔄</span>Land Mutation — নামজারি Online Guide</div>
+      <div class="alert alert-warn"><span class="alert-icon">⚠️</span>Mutation (নামজারি) is <strong>mandatory within 3 months</strong> of property purchase or inheritance under WB law. Delay may attract penalty.</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Visit WB e-Mutation Portal</strong><span>Go to <a href="https://wbemutation.gov.in" target="_blank">wbemutation.gov.in</a> — Official West Bengal land mutation portal</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Register / Login with Aadhaar OTP</strong><span>Create account using mobile number + Aadhaar OTP verification. Free to register.</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Fill Application — District, Block, Mouza, Khatian</strong><span>Enter all land details: District (North 24 Parganas), Block (Bangaon), Mouza, Khatian no., Daag no., basis of claim.</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Upload Documents</strong><span>Required: Sale deed copy, previous khatian, Aadhaar card, recent photo, affidavit if required</span></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Pay Government Fees Online</strong><span>Fee: ₹50–200 depending on land value. Pay via UPI/Net Banking instantly.</span></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Track Status</strong><span>Use your application number on wbemutation.gov.in. BL&LRO typically processes within 30–90 days.</span></div></div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+        <a href="https://wbemutation.gov.in" target="_blank" class="btn btn-primary">Apply for Mutation →</a>
+        <a href="https://banglarbhumi.gov.in" target="_blank" class="btn btn-forest">Check Mutation Status →</a>
+      </div>
+    </div>
+    <div class="aff-banner reveal">
+      <div class="aff-icon">📋</div>
+      <div class="aff-text">
+        <strong>Need a property lawyer in Bangaon?</strong>
+        <span>Find verified deed writers, document writers & property lawyers in North 24 Parganas</span>
+      </div>
+      <a href="https://www.justdial.com/Bangaon/Lawyers" target="_blank" class="aff-btn">Find Lawyer →</a>
+    </div>
+  </div>
+
+  <!-- MOUZA -->
+  <div class="tab-pane" id="tab-mouza">
+    <div class="tool-card reveal">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,#1565C0,#1976D2)">🗺️</span>Major Mouzas — Bangaon Sub-Division</div>
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span>A Mouza (মৌজা) is the smallest revenue unit in WB. Each has a unique JL (Jurisdiction List) number. Select your correct mouza when searching land records.</div>
+      <div class="mouza-grid" style="margin-top:1.25rem">
+        <div class="mouza-chip">📍 Bangaon</div><div class="mouza-chip">📍 Gaighata</div>
+        <div class="mouza-chip">📍 Swarupnagar</div><div class="mouza-chip">📍 Habra</div>
+        <div class="mouza-chip">📍 Baduria</div><div class="mouza-chip">📍 Basirhat</div>
+        <div class="mouza-chip">📍 Deganga</div><div class="mouza-chip">📍 Amdanga</div>
+        <div class="mouza-chip">📍 Minakhan</div><div class="mouza-chip">📍 Hasnabad</div>
+        <div class="mouza-chip">📍 Sandeshkhali</div><div class="mouza-chip">📍 Hingalganj</div>
+        <div class="mouza-chip">📍 Birnagar</div><div class="mouza-chip">📍 Rajarhat</div>
+        <div class="mouza-chip">📍 Barrackpore</div><div class="mouza-chip">📍 Barasat</div>
+      </div>
+      <div class="alert alert-warn" style="margin-top:1.25rem"><span class="alert-icon">⚠️</span>This is a partial list. For the complete mouza list with JL numbers, open the dropdown on the Banglarbhumi portal after selecting your block.</div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="tab-pane" id="tab-glossary">
+    <div class="tool-card reveal">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,#7c3aed,#9333ea)">📖</span>Land Record Terms — Bengali & English</div>
+      <div class="gloss-grid">
+        <div class="gloss-card"><div class="gloss-term">Khatian</div><div class="gloss-bangla">খতিয়ান</div><div class="gloss-def">Record of Rights — lists all parcels owned by a person in a mouza with owner name, area and classification</div></div>
+        <div class="gloss-card"><div class="gloss-term">Daag</div><div class="gloss-bangla">দাগ নম্বর</div><div class="gloss-def">Plot number — unique ID given to each land parcel within a mouza during survey</div></div>
+        <div class="gloss-card"><div class="gloss-term">Mouza</div><div class="gloss-bangla">মৌজা</div><div class="gloss-def">Smallest revenue unit in WB. Each has a unique JL number and contains multiple plots</div></div>
+        <div class="gloss-card"><div class="gloss-term">Mutation</div><div class="gloss-bangla">নামজারি</div><div class="gloss-def">Process of changing owner's name in government records after purchase or inheritance</div></div>
+        <div class="gloss-card"><div class="gloss-term">RS Khatian</div><div class="gloss-bangla">আর এস খতিয়ান</div><div class="gloss-def">Revisional Settlement — older survey-based records used as historical reference</div></div>
+        <div class="gloss-card"><div class="gloss-term">LR Khatian</div><div class="gloss-bangla">এল আর খতিয়ান</div><div class="gloss-def">Land Reform — current updated records, most important for legal use</div></div>
+        <div class="gloss-card"><div class="gloss-term">Raiyat</div><div class="gloss-bangla">রায়ত</div><div class="gloss-def">The recorded owner or occupier of land as per the government records</div></div>
+        <div class="gloss-card"><div class="gloss-term">Parcha</div><div class="gloss-bangla">পর্চা</div><div class="gloss-def">Certified copy / extract of land record. Certified parcha from BL&LRO is legally valid</div></div>
+        <div class="gloss-card"><div class="gloss-term">BL&LRO</div><div class="gloss-bangla">ব্লক ভূমি দফতর</div><div class="gloss-def">Block Land & Land Reforms Office — local government office handling all land matters</div></div>
+        <div class="gloss-card"><div class="gloss-term">Dalit / Deed</div><div class="gloss-bangla">দলিল</div><div class="gloss-def">Registered sale deed — the legal document of property purchase / transfer</div></div>
+        <div class="gloss-card"><div class="gloss-term">Vested Land</div><div class="gloss-bangla">ভেস্টেড জমি</div><div class="gloss-def">Land taken over by government under land reform laws. Cannot be sold privately</div></div>
+        <div class="gloss-card"><div class="gloss-term">JL Number</div><div class="gloss-bangla">জে এল নম্বর</div><div class="gloss-def">Jurisdiction List number — unique identification number assigned to each mouza</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BL&LRO INFO -->
+  <div class="section-header reveal" style="margin-top:3rem">
+    <div class="section-eyebrow">Office Info</div>
+    <div class="section-title">🏛️ BL&LRO Office — <span>Bangaon</span></div>
+  </div>
+  <div class="tool-card reveal">
+    <div class="table-wrap">
+      <table class="data-table">
+        <tbody>
+          <tr><td style="font-weight:600;color:var(--ink-light);width:180px">Office</td><td>Block Land & Land Reforms Office, Bangaon</td></tr>
+          <tr><td style="font-weight:600;color:var(--ink-light)">Address</td><td>Bangaon Block Office Complex, Bangaon, North 24 Parganas — 743235</td></tr>
+          <tr><td style="font-weight:600;color:var(--ink-light)">Office Hours</td><td>Monday–Friday: 10:30 AM – 5:00 PM (Closed 2nd Saturday & all Sundays)</td></tr>
+          <tr><td style="font-weight:600;color:var(--ink-light)">Services</td><td>Certified Parcha, Mutation Certificate, Land Conversion, RoR verification</td></tr>
+          <tr><td style="font-weight:600;color:var(--ink-light)">Portal</td><td><a href="https://banglarbhumi.gov.in" target="_blank">banglarbhumi.gov.in</a></td></tr>
+          <tr><td style="font-weight:600;color:var(--ink-light)">e-Mutation</td><td><a href="https://wbemutation.gov.in" target="_blank">wbemutation.gov.in</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><span class="logo-footer">Bangaon<span>Info</span></span><p>West Bengal's trusted land record guide for Bangaon sub-division. All info sourced from official government portals.</p></div>
+    <div class="footer-col"><h4>Land Services</h4><a href="#" onclick="showTab('khatian',document.querySelector('.tab-btn'));return false">Khatian Guide</a><a href="#" onclick="showTab('plot',document.querySelectorAll('.tab-btn')[1]);return false">Plot Search</a><a href="#mutation">Mutation Guide</a><a href="#" onclick="showTab('mouza',document.querySelectorAll('.tab-btn')[3]);return false">Mouza List</a></div>
+    <div class="footer-col"><h4>Official Links</h4><a href="https://banglarbhumi.gov.in" target="_blank">Banglarbhumi ↗</a><a href="https://wbemutation.gov.in" target="_blank">e-Mutation ↗</a><a href="https://edistrict.wb.gov.in" target="_blank">e-District ↗</a></div>
+    <div class="footer-col"><h4>Other Tools</h4><a href="wbsedcl.html">WBSEDCL Bill</a><a href="calculator.html">SIP Calculator</a><a href="calculator.html">EMI Calculator</a><a href="index.html">Home</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BangaonInfo.in — Land Record Guide for Bangaon, WB</span>
+    <span>Disclaimer: We link to official portals only. We do not store land record data.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('topTime').textContent = new Date().toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// Area converter — WB units (1 Bigha = 14400 sqft)
+const F = { bigha:14400, katha:720, decimal:435.6, sqft:1, sqm:10.764 };
+function doConvert() {
+  const v = parseFloat(document.getElementById('cv-val').value)||0;
+  const u = document.getElementById('cv-unit').value;
+  const sqft = v * F[u];
+  const n = x => parseFloat((sqft/F[x]).toFixed(4)).toLocaleString('en-IN',{maximumFractionDigits:4});
+  document.getElementById('cv-bigha').textContent = n('bigha') + ' Bigha';
+  document.getElementById('cv-katha').textContent = n('katha') + ' Katha';
+  document.getElementById('cv-dec').textContent = n('decimal') + ' Decimal';
+  document.getElementById('cv-sqft').textContent = n('sqft') + ' sq ft';
+  document.getElementById('cv-sqm').textContent = n('sqm') + ' sq m';
+}
+doConvert();
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } }), {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

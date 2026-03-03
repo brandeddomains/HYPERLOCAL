@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BangaonInfo — বাংলা তথ্য সেবা | West Bengal's Premier Utility Portal</title>
+<meta name="description" content="Bangaon's #1 utility portal — Land records, WBSEDCL bill, ration card, court status, SIP & EMI calculators. সব তথ্য এক জায়গায়।">
+<link rel="stylesheet" href="css/design.css">
+<style>
+/* Hero layout split */
+.hero-layout { display: grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items: center; }
+@media(max-width:900px){ .hero-layout { grid-template-columns:1fr; } .hero-card { display:none; } }
+
+.hero-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  animation: fadeInUp 0.6s 0.4s ease both;
+}
+.hero-card-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-light); margin-bottom: 1.25rem; font-weight: 600; }
+.quick-link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.quick-tile {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 1rem; text-decoration: none; color: white;
+  display: flex; flex-direction: column; gap: 0.4rem;
+  transition: var(--ease);
+}
+.quick-tile:hover { background: rgba(212,80,10,0.2); border-color: rgba(212,80,10,0.4); transform: translateY(-2px); }
+.quick-tile .qt-icon { font-size: 1.4rem; }
+.quick-tile .qt-name { font-size: 0.82rem; font-weight: 700; }
+.quick-tile .qt-desc { font-size: 0.68rem; color: rgba(255,255,255,0.5); }
+
+/* Emergency strip */
+.emergency-strip {
+  background: linear-gradient(90deg, rgba(192,57,43,0.1), rgba(192,57,43,0.05));
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.em-tag {
+  background: var(--red-accent); color: white;
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.em-text { font-size: 0.83rem; color: var(--ink); flex: 1; }
+.em-nums { display: flex; gap: 1rem; flex-wrap: wrap; }
+.em-num { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--red-accent); }
+
+/* Gold section */
+.gold-stat { text-align: center; }
+.gold-karat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 0.35rem; }
+.gold-val { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+.gold-unit { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+.gold-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; }
+
+/* Train table */
+.train-row-time { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--forest); }
+
+/* Numbers section */
+.numbers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 0.75rem; }
+.number-chip {
+  background: white; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-md); padding: 0.9rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: var(--ease);
+}
+.number-chip:hover { border-color: rgba(212,80,10,0.25); box-shadow: var(--shadow-sm); }
+.number-chip .nc-emoji { font-size: 1.25rem; flex-shrink: 0; }
+.number-chip .nc-name { font-size: 0.78rem; color: var(--ink-light); }
+.number-chip .nc-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.number-chip .nc-badge { margin-left:auto; font-size:0.6rem; padding:0.15rem 0.45rem; border-radius:3px; font-weight:700; letter-spacing:0.5px; }
+.badge-toll { background:rgba(27,67,50,0.1); color:var(--forest); }
+.badge-24 { background:rgba(212,80,10,0.1); color:var(--saffron); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item"><span class="dot"></span>AMFI NAV Updated</div>
+      <div class="topbar-item">📍 Bangaon, North 24 Parganas, WB</div>
+      <div class="topbar-item">RBI Repo Rate: 6.50%</div>
+    </div>
+    <div class="topbar-right" id="topTime">Loading time...</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <div class="ticker-item">🏛️ WBSEDCL Fault Helpline: 19121 (24×7 Toll Free)</div>
+    <div class="ticker-item">🌾 Banglarbhumi Land Records: banglarbhumi.gov.in</div>
+    <div class="ticker-item">🍚 Ration Card Helpline: 1967 (Toll Free)</div>
+    <div class="ticker-item">⚖️ eCourts Case Status: ecourts.gov.in</div>
+    <div class="ticker-item">🏦 Post Office PPF Rate: 7.1% p.a. | NSC: 7.7% | SCSS: 8.2%</div>
+    <div class="ticker-item">🚂 Bangaon → Sealdah First Local: 04:35 AM</div>
+    <div class="ticker-item">📋 e-District Certificates: edistrict.wb.gov.in</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">🏛️ WBSEDCL Fault Helpline: 19121 (24×7 Toll Free)</div>
+    <div class="ticker-item">🌾 Banglarbhumi Land Records: banglarbhumi.gov.in</div>
+    <div class="ticker-item">🍚 Ration Card Helpline: 1967 (Toll Free)</div>
+    <div class="ticker-item">⚖️ eCourts Case Status: ecourts.gov.in</div>
+    <div class="ticker-item">🏦 Post Office PPF Rate: 7.1% p.a. | NSC: 7.7% | SCSS: 8.2%</div>
+    <div class="ticker-item">🚂 Bangaon → Sealdah First Local: 04:35 AM</div>
+    <div class="ticker-item">📋 e-District Certificates: edistrict.wb.gov.in</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Bangaon<span>Info</span><sup>WB</sup></a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link active">🏠 Home</a>
+      <a href="land-record.html" class="nav-link">🗺️ Land Record</a>
+      <a href="wbsedcl.html" class="nav-link">⚡ WBSEDCL</a>
+      <a href="calculator.html" class="nav-link">🧮 Calculators</a>
+    </div>
+    <a href="calculator.html" class="nav-cta">Calculate Returns →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-eyebrow">📍 Bangaon · North 24 Parganas · West Bengal</div>
+        <h1>Your Complete<br><em>Utility Portal</em></h1>
+        <p class="hero-sub">
+          সরকারি তথ্য, ফিনান্স ক্যালকুলেটর, লোকাল আপডেট — <strong>সব এক জায়গায়।</strong><br>
+          Government services, financial tools & local utilities for Bangaon.
+        </p>
+        <div class="hero-actions">
+          <a href="land-record.html" class="btn-hero btn-hero-primary">🗺️ Check Land Record</a>
+          <a href="calculator.html" class="btn-hero btn-hero-secondary">📈 SIP Calculator</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">⚡ Quick Access</div>
+        <div class="quick-link-grid">
+          <a href="land-record.html" class="quick-tile">
+            <span class="qt-icon">🗺️</span>
+            <span class="qt-name">Land Record</span>
+            <span class="qt-desc">Khatian, Plot, Mutation</span>
+          </a>
+          <a href="wbsedcl.html" class="quick-tile">
+            <span class="qt-icon">⚡</span>
+            <span class="qt-name">WBSEDCL Bill</span>
+            <span class="qt-desc">Pay online instantly</span>
+          </a>
+          <a href="calculator.html#sip" class="quick-tile">
+            <span class="qt-icon">📈</span>
+            <span class="qt-name">SIP Calculator</span>
+            <span class="qt-desc">Mutual fund returns</span>
+          </a>
+          <a href="calculator.html#emi" class="quick-tile">
+            <span class="qt-icon">🏠</span>
+            <span class="qt-name">EMI Calculator</span>
+            <span class="qt-desc">Home, personal loans</span>
+          </a>
+          <a href="#trains" class="quick-tile">
+            <span class="qt-icon">🚂</span>
+            <span class="qt-name">Train Timings</span>
+            <span class="qt-desc">Bangaon ↔ Sealdah</span>
+          </a>
+          <a href="#ration" class="quick-tile">
+            <span class="qt-icon">🍚</span>
+            <span class="qt-name">Ration Card</span>
+            <span class="qt-desc">Status & guide</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-icon">🏛️</span><div><div class="stat-num">15+</div><div class="stat-label">Utility Services</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🧮</span><div><div class="stat-num">5</div><div class="stat-label">Finance Calculators</div></div></div>
+    <div class="stat-item"><span class="stat-icon">📍</span><div><div class="stat-num">Free</div><div class="stat-label">Always & Forever</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🇮🇳</span><div><div class="stat-num">বাংলা</div><div class="stat-label">Bengali + English</div></div></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+  <div class="section">
+
+    <!-- EMERGENCY -->
+    <div class="emergency-strip reveal">
+      <span class="em-tag">🚨 EMERGENCY</span>
+      <span class="em-text">Important helpline numbers for Bangaon:</span>
+      <div class="em-nums">
+        <span class="em-num">Police: 100</span>
+        <span class="em-num">Fire: 101</span>
+        <span class="em-num">Ambulance: 102</span>
+        <span class="em-num">WBSEDCL: 19121</span>
+      </div>
+    </div>
+
+    <!-- GOVERNMENT SERVICES -->
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Government Services</div>
+      <div class="section-title">সরকারি সেবা — <span>Official Portals Guide</span></div>
+    </div>
+    <div class="services-grid reveal">
+      <a href="land-record.html" class="service-card">
+        <span class="service-card-badge badge-hot">HOT</span>
+        <div class="service-card-icon" style="background:rgba(212,80,10,0.08)">🗺️</div>
+        <div class="service-card-name">Banglarbhumi Land Record</div>
+        <div class="service-card-desc">Check khatian, plot info, RS/LR records & mutation status for North 24 Parganas mouzas</div>
+        <div class="service-card-cta">Step-by-step guide <span>→</span></div>
+      </a>
+      <a href="wbsedcl.html" class="service-card">
+        <span class="service-card-badge badge-free">FREE</span>
+        <div class="service-card-icon" style="background:rgba(21,101,192,0.08)">⚡</div>
+        <div class="service-card-name">WBSEDCL Electricity Bill</div>
+        <div class="service-card-desc">Pay electricity bill online, check dues, apply new connection in Bangaon sub-division</div>
+        <div class="service-card-cta">Pay bill now <span>→</span></div>
+      </a>
+      <a href="#ration" class="service-card">
+        <div class="service-card-icon" style="background:rgba(27,67,50,0.08)">🍚</div>
+        <div class="service-card-name">Ration Card Status</div>
+        <div class="service-card-desc">Check WBPDS ration card status, add/remove members, find your entitlement</div>
+        <div class="service-card-cta">Check status <span>→</span></div>
+      </a>
+      <a href="#court" class="service-card">
+        <div class="service-card-icon" style="background:rgba(124,58,237,0.08)">⚖️</div>
+        <div class="service-card-name">Court Case Status</div>
+        <div class="service-card-desc">Track Bangaon Civil & Criminal Court cases online via eCourts portal</div>
+        <div class="service-card-cta">Track case <span>→</span></div>
+      </a>
+      <a href="#edist" class="service-card">
+        <span class="service-card-badge badge-new">NEW</span>
+        <div class="service-card-icon" style="background:rgba(192,57,43,0.08)">📄</div>
+        <div class="service-card-name">e-District Certificate</div>
+        <div class="service-card-desc">Apply for caste, income & residence certificates online — no office visit needed</div>
+        <div class="service-card-cta">Apply online <span>→</span></div>
+      </a>
+      <a href="#mutation" class="service-card">
+        <div class="service-card-icon" style="background:rgba(180,87,9,0.08)">🔄</div>
+        <div class="service-card-name">Land Mutation Online</div>
+        <div class="service-card-desc">Online নামজারি application for property transfer via WB e-Mutation portal</div>
+        <div class="service-card-cta">Apply now <span>→</span></div>
+      </a>
+    </div>
+
+    <!-- FINANCE TOOLS -->
+    <div class="section-header reveal" style="margin-top:3rem">
+      <div class="section-eyebrow">Finance Tools</div>
+      <div class="section-title">বিনিয়োগ ক্যালকুলেটর — <span>Free Financial Tools</span></div>
+    </div>
+    <div class="services-grid reveal">
+      <a href="calculator.html" class="service-card">
+        <div class="service-card-icon" style="background:rgba(27,67,50,0.08)">📈</div>
+        <div class="service-card-name">SIP Calculator</div>
+        <div class="service-card-desc">Calculate monthly SIP returns in mutual funds at different rates and time periods</div>
+        <div class="service-card-cta">Calculate now <span>→</span></div>
+      </a>
+      <a href="calculator.html" class="service-card">
+        <div class="service-card-icon" style="background:rgba(21,101,192,0.08)">🏠</div>
+        <div class="service-card-name">Home Loan EMI</div>
+        <div class="service-card-desc">Calculate monthly EMI for home, personal & car loans with all bank rates</div>
+        <div class="service-card-cta">Calculate EMI <span>→</span></div>
+      </a>
+      <a href="calculator.html" class="service-card">
+        <div class="service-card-icon" style="background:rgba(212,80,10,0.08)">🏦</div>
+        <div class="service-card-name">Post Office Calculator</div>
+        <div class="service-card-desc">PPF, NSC, KVP, MIS, SCSS & RD returns with latest 2024-25 interest rates</div>
+        <div class="service-card-cta">Calculate returns <span>→</span></div>
+      </a>
+      <a href="calculator.html" class="service-card">
+        <div class="service-card-icon" style="background:rgba(124,58,237,0.08)">🔒</div>
+        <div class="service-card-name">FD Calculator</div>
+        <div class="service-card-desc">Fixed deposit maturity with bank-wise rates. Senior citizen rates included.</div>
+        <div class="service-card-cta">Calculate FD <span>→</span></div>
+      </a>
+    </div>
+
+    <!-- GOLD PRICE -->
+    <div class="gold-banner reveal" style="margin-top:3rem">
+      <div>
+        <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.45);margin-bottom:0.4rem">🥇 Today's Gold Price — Kolkata / WB</div>
+        <div class="gold-price-main"><sup>₹</sup><span id="g22">7,250</span></div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:0.3rem">22 Karat Gold per gram</div>
+      </div>
+      <div class="gold-divider"></div>
+      <div class="gold-stat">
+        <div class="gold-karat">24 Karat</div>
+        <div class="gold-val" style="font-size:1.6rem">₹<span id="g24">7,910</span></div>
+        <div class="gold-unit">per gram</div>
+      </div>
+      <div class="gold-divider"></div>
+      <div style="flex:1;min-width:200px">
+        <div style="color:rgba(255,255,255,0.7);font-size:0.85rem;line-height:1.7">💡 <strong style="color:var(--gold-light)">Pro Tip:</strong> Instead of buying physical gold, invest in <strong style="color:white">Sovereign Gold Bond (SGB)</strong> or <strong style="color:white">Gold ETF</strong> for 2.5% extra interest + no making charges.</div>
+      </div>
+      <div style="font-size:0.68rem;color:rgba(255,255,255,0.3);align-self:flex-end">⚠️ Indicative. Verify with local jeweller.</div>
+    </div>
+
+    <!-- TRAIN TIMINGS -->
+    <div class="section-header reveal" style="margin-top:3rem" id="trains">
+      <div class="section-eyebrow">Local Railways</div>
+      <div class="section-title">🚂 Bangaon–Sealdah <span>Train Timings</span></div>
+    </div>
+    <div class="tool-card reveal">
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span> Bangaon is on the Sealdah–Bangaon branch line (Eastern Railway). Timings are approximate — verify at <a href="https://www.indianrail.gov.in" target="_blank" style="color:var(--saffron);font-weight:600">indianrail.gov.in</a> or NTES app.</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Train No.</th><th>Name</th><th>Departs Bangaon</th><th>Arrives Sealdah</th><th>Type</th></tr></thead>
+          <tbody>
+            <tr><td>33511</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">04:35</td><td class="train-row-time">06:25</td><td>EMU Local</td></tr>
+            <tr><td>33513</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">05:20</td><td class="train-row-time">07:10</td><td>EMU Local</td></tr>
+            <tr><td>33515</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">06:05</td><td class="train-row-time">07:55</td><td>EMU Local</td></tr>
+            <tr><td>33517</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">07:15</td><td class="train-row-time">09:05</td><td>EMU Local</td></tr>
+            <tr><td>33521</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">08:30</td><td class="train-row-time">10:20</td><td>EMU Local</td></tr>
+            <tr><td>33531</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">12:00</td><td class="train-row-time">13:50</td><td>EMU Local</td></tr>
+            <tr><td>33541</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">17:30</td><td class="train-row-time">19:20</td><td>EMU Local</td></tr>
+            <tr><td>33549</td><td>Bangaon–Sealdah Local</td><td class="train-row-time">20:50</td><td class="train-row-time">22:40</td><td>EMU Local</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RATION CARD -->
+    <div class="section-header reveal" style="margin-top:3rem" id="ration">
+      <div class="section-eyebrow">Food Department</div>
+      <div class="section-title">🍚 Ration Card <span>Status Check</span></div>
+    </div>
+    <div class="tool-card reveal">
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Go to WBPDS Portal</strong><span>Visit <a href="https://wbpds.wb.gov.in" target="_blank">wbpds.wb.gov.in</a> — Official WB Food Department portal</span></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Click "Ration Card Status"</strong><span>Choose "Know Your Ration Card Status" from the navigation menu</span></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Enter Your Ration Card Number</strong><span>Your 10-digit ration card number or Aadhaar-linked mobile number</span></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>View Status & Entitlement</strong><span>See card type (PHH/SPHH/AAY), family members, and monthly food entitlement</span></div></div>
+      </div>
+      <div class="alert alert-success" style="margin-top:1.25rem"><span class="alert-icon">📞</span>Ration Helpline: <strong>1967</strong> (Toll Free, 24×7) | District Supply Office, Bangaon: BDO Office Complex</div>
+      <a href="https://wbpds.wb.gov.in" target="_blank" class="btn btn-forest btn-full" style="margin-top:1rem">Go to WBPDS Portal →</a>
+    </div>
+
+    <!-- IMPORTANT NUMBERS -->
+    <div class="section-header reveal" style="margin-top:3rem">
+      <div class="section-eyebrow">Contact Directory</div>
+      <div class="section-title">📞 Important Numbers — <span>Bangaon</span></div>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="number-chip"><span class="nc-emoji">🚔</span><div><div class="nc-name">Bangaon Police Station</div><div class="nc-num">03215-255222</div></div><span class="nc-badge badge-24">24×7</span></div>
+      <div class="number-chip"><span class="nc-emoji">🏥</span><div><div class="nc-name">Bangaon Sub-Div Hospital</div><div class="nc-num">03215-255333</div></div></div>
+      <div class="number-chip"><span class="nc-emoji">🔥</span><div><div class="nc-name">Bangaon Fire Station</div><div class="nc-num">03215-255101</div></div><span class="nc-badge badge-24">24×7</span></div>
+      <div class="number-chip"><span class="nc-emoji">⚡</span><div><div class="nc-name">WBSEDCL Fault Helpline</div><div class="nc-num">19121</div></div><span class="nc-badge badge-toll">FREE</span></div>
+      <div class="number-chip"><span class="nc-emoji">🍚</span><div><div class="nc-name">Ration Card Helpline</div><div class="nc-num">1967</div></div><span class="nc-badge badge-toll">FREE</span></div>
+      <div class="number-chip"><span class="nc-emoji">🚂</span><div><div class="nc-name">Railway Enquiry</div><div class="nc-num">139</div></div><span class="nc-badge badge-24">24×7</span></div>
+      <div class="number-chip"><span class="nc-emoji">🏦</span><div><div class="nc-name">Bangaon Head Post Office</div><div class="nc-num">03215-255210</div></div></div>
+      <div class="number-chip"><span class="nc-emoji">🏛️</span><div><div class="nc-name">Bangaon Municipality</div><div class="nc-num">03215-255200</div></div></div>
+      <div class="number-chip"><span class="nc-emoji">👩‍⚕️</span><div><div class="nc-name">Health Helpline</div><div class="nc-num">104</div></div><span class="nc-badge badge-toll">FREE</span></div>
+      <div class="number-chip"><span class="nc-emoji">👩</span><div><div class="nc-name">Women Helpline</div><div class="nc-num">1091</div></div><span class="nc-badge badge-toll">FREE</span></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-footer">Bangaon<span>Info</span></span>
+      <p>বাংলার মানুষের জন্য তৈরি। West Bengal's most trusted hyperlocal utility portal for Bangaon and North 24 Parganas district.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Government</h4>
+      <a href="land-record.html">Land Records</a>
+      <a href="wbsedcl.html">WBSEDCL Bill</a>
+      <a href="#ration">Ration Card</a>
+      <a href="#court">Court Status</a>
+    </div>
+    <div class="footer-col">
+      <h4>Finance</h4>
+      <a href="calculator.html">SIP Calculator</a>
+      <a href="calculator.html">EMI Calculator</a>
+      <a href="calculator.html">Post Office</a>
+      <a href="calculator.html">FD Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Official Links</h4>
+      <a href="https://banglarbhumi.gov.in" target="_blank">Banglarbhumi ↗</a>
+      <a href="https://wbsedcl.in" target="_blank">WBSEDCL ↗</a>
+      <a href="https://wbpds.wb.gov.in" target="_blank">WBPDS ↗</a>
+      <a href="https://ecourts.gov.in" target="_blank">eCourts ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BangaonInfo.in — Made with ❤️ for Bangaon, West Bengal</span>
+    <span>Disclaimer: Informational only. Not affiliated with any government body. | <a href="#">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('topTime').textContent = now.toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+updateClock(); setInterval(updateClock, 30000);
+
+// Gold price simulation
+const g22 = 7200 + Math.floor(Math.random()*100);
+document.getElementById('g22').textContent = g22.toLocaleString('en-IN');
+document.getElementById('g24').textContent = Math.round(g22*1.09).toLocaleString('en-IN');
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

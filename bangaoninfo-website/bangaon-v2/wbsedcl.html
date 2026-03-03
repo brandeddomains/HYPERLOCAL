@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBSEDCL Bill Payment Bangaon | বিদ্যুৎ বিল — Complete Guide</title>
+<meta name="description" content="How to pay WBSEDCL electricity bill online in Bangaon. New connection, load extension, bill estimator, tariff slabs, complaint guide — step by step.">
+<link rel="stylesheet" href="css/design.css">
+<style>
+.emergency-numbers {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 1rem; margin-bottom: 2rem;
+}
+.em-card {
+  background: white; border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-lg); padding: 1.25rem;
+  text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.em-card::before { content:''; position:absolute; inset:0; opacity:0; transition:var(--ease); }
+.em-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.em-card .em-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.em-card .em-num { font-family:'JetBrains Mono',monospace; font-size:1.5rem; font-weight:700; }
+.em-card .em-label { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.3rem; font-weight: 600; }
+.em-card.red { border-color: rgba(192,57,43,0.3); }
+.em-card.red:hover { border-color: var(--red-accent); }
+.em-card.red .em-num { color: var(--red-accent); }
+.em-card.blue { border-color: rgba(21,101,192,0.3); }
+.em-card.blue .em-num { color: var(--sky); }
+.em-card.green { border-color: rgba(27,67,50,0.3); }
+.em-card.green .em-num { color: var(--forest); }
+
+.methods-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+@media(max-width:640px){ .methods-grid { grid-template-columns:1fr; } }
+
+.method-card {
+  background: white; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: var(--transition);
+}
+.method-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:rgba(212,80,10,0.25); }
+.method-header {
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.method-header .mh-icon {
+  width:44px; height:44px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+  flex-shrink:0;
+}
+.method-header .mh-title { font-weight:800; font-size:0.95rem; }
+.method-header .mh-badge { margin-left:auto; font-size:0.65rem; padding:0.2rem 0.55rem; border-radius:4px; font-weight:700; letter-spacing:0.5px; }
+.method-body { padding: 0 1.5rem 1.5rem; }
+.method-steps { display:flex; flex-direction:column; gap:0.6rem; }
+.ms-item { display:flex; gap:0.75rem; align-items:flex-start; font-size:0.82rem; color:var(--ink-mid); }
+.ms-num { width:22px; height:22px; border-radius:50%; background:var(--saffron); color:white; font-size:0.7rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+
+.bill-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+@media(max-width:640px){ .bill-grid { grid-template-columns:1fr; } }
+
+.slab-card {
+  background: white; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-md); overflow:hidden;
+}
+.slab-header { padding:0.85rem 1.1rem; background:var(--ink); color:white; font-size:0.78rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
+.slab-row { padding:0.7rem 1.1rem; border-bottom:1px solid var(--cream-dark); display:flex; align-items:center; justify-content:space-between; font-size:0.82rem; }
+.slab-row:last-child { border-bottom:none; }
+.slab-row .sr-rate { font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--saffron); }
+
+.complaint-items { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:0.75rem; }
+.comp-item {
+  background:white; border:1.5px solid var(--cream-dark); border-radius:var(--radius-md);
+  padding:1.1rem; text-align:center; transition:var(--ease); text-decoration:none;
+}
+.comp-item:hover { border-color:rgba(212,80,10,0.3); transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+.comp-item .ci-icon { font-size:1.4rem; margin-bottom:0.4rem; }
+.comp-item .ci-title { font-size:0.8rem; font-weight:700; color:var(--ink); margin-bottom:0.25rem; }
+.comp-item .ci-val { font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--saffron); font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item"><span class="dot"></span>WBSEDCL Fault Helpline: 19121 (24×7 Toll Free)</div>
+      <div class="topbar-item">Customer Care: 1912</div>
+    </div>
+    <div class="topbar-right" id="topTime">Loading...</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Bangaon<span>Info</span><sup>WB</sup></a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="land-record.html" class="nav-link">🗺️ Land Record</a>
+      <a href="wbsedcl.html" class="nav-link active">⚡ WBSEDCL</a>
+      <a href="calculator.html" class="nav-link">🧮 Calculators</a>
+    </div>
+    <a href="https://www.wbsedcl.in" target="_blank" class="nav-cta">Pay Bill Now ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">⚡ WBSEDCL · North 24 Parganas · Bangaon Sub-Division</div>
+    <h1>Electricity Bill<br><em>Pay & Manage</em></h1>
+    <p class="hero-sub">বিদ্যুৎ বিল অনলাইনে দিন, নতুন সংযোগ নিন — <strong>সব গাইড এখানে।</strong><br>Pay bill, new connection, fault reporting & estimator for Bangaon area.</p>
+    <div class="hero-actions">
+      <a href="https://www.wbsedcl.in" target="_blank" class="btn-hero btn-hero-primary">⚡ Pay Bill on WBSEDCL.in</a>
+      <a href="#estimator" class="btn-hero btn-hero-secondary">🧮 Estimate My Bill</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-icon">🚨</span><div><div class="stat-num">19121</div><div class="stat-label">Fault Helpline (Toll Free)</div></div></div>
+    <div class="stat-item"><span class="stat-icon">📞</span><div><div class="stat-num">1912</div><div class="stat-label">Customer Care</div></div></div>
+    <div class="stat-item"><span class="stat-icon">⚡</span><div><div class="stat-num">24×7</div><div class="stat-label">Emergency Response</div></div></div>
+    <div class="stat-item"><span class="stat-icon">📱</span><div><div class="stat-num">UPI</div><div class="stat-label">Fastest Payment Method</div></div></div>
+  </div>
+</div>
+
+<main>
+<div class="section">
+
+  <!-- EMERGENCY CARDS -->
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Emergency Contacts</div>
+    <div class="section-title">⚡ <span>Quick Helplines</span></div>
+  </div>
+  <div class="emergency-numbers reveal">
+    <div class="em-card red"><div class="em-icon">🚨</div><div class="em-num">19121</div><div class="em-label">Fault / Emergency (Toll Free 24×7)</div></div>
+    <div class="em-card blue"><div class="em-icon">📞</div><div class="em-num">1912</div><div class="em-label">Customer Care Helpline</div></div>
+    <div class="em-card green"><div class="em-icon">🌐</div><div class="em-num" style="font-size:1rem;padding-top:0.4rem">wbsedcl.in</div><div class="em-label">Official Portal — Bill & Services</div></div>
+    <div class="em-card"><div class="em-icon">📧</div><div class="em-num" style="font-size:0.85rem;padding-top:0.4rem"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="23404c4d50564e465140425146635441504647404f0d4a4d">[email&#160;protected]</a></div><div class="em-label">Email Support</div></div>
+  </div>
+
+  <!-- HOW TO PAY -->
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Bill Payment</div>
+    <div class="section-title">💳 How to Pay <span>WBSEDCL Bill Online</span></div>
+  </div>
+  <div class="methods-grid reveal">
+    <div class="method-card">
+      <div class="method-header" style="background:rgba(212,80,10,0.04)">
+        <div class="mh-icon" style="background:rgba(212,80,10,0.1)">🌐</div>
+        <div><div class="mh-title">Official Website</div><div style="font-size:0.75rem;color:var(--ink-light)">wbsedcl.in</div></div>
+        <span class="mh-badge" style="background:rgba(27,67,50,0.1);color:var(--forest)">OFFICIAL</span>
+      </div>
+      <div class="method-body">
+        <div class="method-steps">
+          <div class="ms-item"><div class="ms-num">1</div><span>Open <a href="https://wbsedcl.in" target="_blank" style="color:var(--saffron);font-weight:600">wbsedcl.in</a> → Click "Bill Payment"</span></div>
+          <div class="ms-item"><div class="ms-num">2</div><span>Enter Consumer ID from your electricity bill (11–12 digits)</span></div>
+          <div class="ms-item"><div class="ms-num">3</div><span>Bill amount & due date auto-fetches on screen</span></div>
+          <div class="ms-item"><div class="ms-num">4</div><span>Pay by Net Banking / Debit Card / UPI / Credit Card</span></div>
+          <div class="ms-item"><div class="ms-num">5</div><span>Download receipt — SMS confirmation to registered mobile</span></div>
+        </div>
+        <a href="https://www.wbsedcl.in" target="_blank" class="btn btn-primary btn-full" style="margin-top:1.25rem">Pay on WBSEDCL.in →</a>
+      </div>
+    </div>
+    <div class="method-card">
+      <div class="method-header" style="background:rgba(21,101,192,0.04)">
+        <div class="mh-icon" style="background:rgba(21,101,192,0.1)">📱</div>
+        <div><div class="mh-title">UPI Apps</div><div style="font-size:0.75rem;color:var(--ink-light)">PhonePe / GPay / Paytm</div></div>
+        <span class="mh-badge" style="background:rgba(21,101,192,0.1);color:var(--sky)">FASTEST</span>
+      </div>
+      <div class="method-body">
+        <div class="method-steps">
+          <div class="ms-item"><div class="ms-num">1</div><span>Open PhonePe / Google Pay / Paytm on your phone</span></div>
+          <div class="ms-item"><div class="ms-num">2</div><span>Go to "Electricity Bill" under Bill Payments section</span></div>
+          <div class="ms-item"><div class="ms-num">3</div><span>Select <strong>WBSEDCL</strong> from West Bengal providers list</span></div>
+          <div class="ms-item"><div class="ms-num">4</div><span>Enter Consumer ID — amount auto-fetches instantly</span></div>
+          <div class="ms-item"><div class="ms-num">5</div><span>Confirm UPI PIN — payment processed, receipt saved in app</span></div>
+        </div>
+        <div class="alert alert-success" style="margin-top:1.25rem"><span class="alert-icon">✅</span>UPI is fastest — works 24×7, no login needed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILL ESTIMATOR -->
+  <div class="section-header reveal" style="margin-top:3rem" id="estimator">
+    <div class="section-eyebrow">Bill Calculator</div>
+    <div class="section-title">🧮 Electricity Bill <span>Estimator</span></div>
+  </div>
+  <div class="tool-card reveal">
+    <div class="alert alert-warn"><span class="alert-icon">⚠️</span>Approximate estimate based on WB domestic tariff slabs. Actual bill may vary due to fixed charges, surcharges and taxes.</div>
+    <div class="bill-grid">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Monthly Units Consumed (kWh)</label>
+          <input type="number" id="un" class="form-control" value="150" oninput="calcBill()" placeholder="e.g. 150">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Connection Type</label>
+          <select id="ct" class="form-control" onchange="calcBill()">
+            <option value="dom">Domestic (LT-B)</option>
+            <option value="com">Small Commercial (LT-C)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="calcBill()">Calculate My Bill</button>
+
+        <!-- Slabs -->
+        <div class="slab-card" style="margin-top:1.5rem">
+          <div class="slab-header">WB Domestic Tariff Slabs — 2024-25 (LT-B)</div>
+          <div class="slab-row"><span>First 25 units</span><span class="sr-rate">₹4.85/unit</span></div>
+          <div class="slab-row"><span>26–50 units</span><span class="sr-rate">₹5.45/unit</span></div>
+          <div class="slab-row"><span>51–100 units</span><span class="sr-rate">₹6.20/unit</span></div>
+          <div class="slab-row"><span>101–300 units</span><span class="sr-rate">₹6.90/unit</span></div>
+          <div class="slab-row"><span>Above 300 units</span><span class="sr-rate">₹7.45/unit</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="result-panel show" id="billResult">
+          <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:1rem">Bill Breakdown</div>
+          <div class="result-row"><div class="result-label">Energy Charges</div><div class="result-value" id="b-en">₹—</div></div>
+          <div class="result-row"><div class="result-label">Fixed Charges</div><div class="result-value" id="b-fx">₹—</div></div>
+          <div class="result-row"><div class="result-label">Electricity Duty (8%)</div><div class="result-value" id="b-du">₹—</div></div>
+          <div class="result-row highlight"><div class="result-label">Estimated Total</div><div class="result-value" id="b-tot">₹—</div></div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:1rem">Based on <span id="b-units">0</span> units consumed</div>
+        </div>
+        <!-- Solar Affiliate -->
+        <div class="aff-banner" style="margin-top:1.25rem">
+          <div class="aff-icon">☀️</div>
+          <div class="aff-text">
+            <strong>Reduce your bill by 70%!</strong>
+            <span>Check PM Surya Ghar solar subsidy for WB homes — up to ₹78,000 subsidy</span>
+          </div>
+          <a href="https://pmsuryagarh.gov.in" target="_blank" class="aff-btn">Check Subsidy →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW CONNECTION -->
+  <div class="section-header reveal" style="margin-top:3rem">
+    <div class="section-eyebrow">New Connection</div>
+    <div class="section-title">🔌 Apply for <span>New Connection</span></div>
+  </div>
+  <div class="tool-card reveal">
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Apply Online at wbsedcl.in</strong><span>Visit <a href="https://www.wbsedcl.in" target="_blank">wbsedcl.in</a> → "New Connection" → Select Domestic or Commercial</span></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Documents Required</strong><span>Aadhaar card (ID + address proof), property document/rental agreement, passport photo, building plan approval</span></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Pay Security Deposit</strong><span>Domestic: ~₹2,000–5,000 depending on load (refundable when terminated)</span></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Site Inspection</strong><span>WBSEDCL engineer visits within 7–15 working days after application</span></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Meter Installed & Energized</strong><span>Connection energized within 30 days as per WBERC regulation</span></div></div>
+    </div>
+    <div class="alert alert-info" style="margin-top:1.25rem"><span class="alert-icon">ℹ️</span><strong>Bangaon Sub-Division Office:</strong> WBSEDCL Sub-Divisional Office, Bangaon. For load extension, ownership transfer — apply online or visit office.</div>
+  </div>
+
+  <!-- COMPLAINTS -->
+  <div class="section-header reveal" style="margin-top:3rem">
+    <div class="section-eyebrow">Support</div>
+    <div class="section-title">📣 File a <span>Complaint</span></div>
+  </div>
+  <div class="complaint-items reveal">
+    <a href="tel:19121" class="comp-item"><div class="ci-icon">📞</div><div class="ci-title">Call Center</div><div class="ci-val">19121</div></a>
+    <a href="https://wbsedcl.in" target="_blank" class="comp-item"><div class="ci-icon">🌐</div><div class="ci-title">Online Portal</div><div class="ci-val">wbsedcl.in</div></a>
+    <a href="/cdn-cgi/l/email-protection#caa9a5a4b9bfa7afb8a9abb8af8abda8b9afaea9a6e4a3a4" class="comp-item"><div class="ci-icon">📧</div><div class="ci-title">Email</div><div class="ci-val" style="font-size:0.72rem">consumercare@</div></a>
+    <a href="https://wberc.gov.in" target="_blank" class="comp-item"><div class="ci-icon">🏛️</div><div class="ci-title">Ombudsman</div><div class="ci-val" style="font-size:0.72rem">wberc.gov.in</div></a>
+    <a href="https://consumerhelpline.gov.in" target="_blank" class="comp-item"><div class="ci-icon">🆘</div><div class="ci-title">Consumer Forum</div><div class="ci-val">1915</div></a>
+  </div>
+
+  <div class="tool-card reveal" style="margin-top:1.25rem">
+    <div class="tool-card-title"><span class="icon-badge">📋</span>Complaint Types & Resolution Time</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Complaint Type</th><th>How to Report</th><th>Resolution Time</th></tr></thead>
+        <tbody>
+          <tr><td>Power outage / failure</td><td>Call 19121 or SMS 7969077601</td><td>4–8 hours</td></tr>
+          <tr><td>Wrong / excess bill</td><td>wbsedcl.in → Consumer Grievance</td><td>30 days</td></tr>
+          <tr><td>Defective / stuck meter</td><td>wbsedcl.in or Sub-division office</td><td>15 days</td></tr>
+          <tr><td>Low voltage / fluctuation</td><td>Call 19121 with Consumer ID</td><td>7 days</td></tr>
+          <tr><td>Transformer failure</td><td>Call 19121 — Emergency priority</td><td>24–48 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><span class="logo-footer">Bangaon<span>Info</span></span><p>WBSEDCL guide for Bangaon and North 24 Parganas. Not affiliated with WBSEDCL or any government body.</p></div>
+    <div class="footer-col"><h4>WBSEDCL Services</h4><a href="#pay">Pay Bill</a><a href="#estimator">Bill Estimator</a><a href="#new">New Connection</a><a href="#complaints">File Complaint</a></div>
+    <div class="footer-col"><h4>Official Links</h4><a href="https://www.wbsedcl.in" target="_blank">WBSEDCL.in ↗</a><a href="https://wberc.gov.in" target="_blank">WBERC ↗</a></div>
+    <div class="footer-col"><h4>Other Tools</h4><a href="land-record.html">Land Records</a><a href="calculator.html">Calculators</a><a href="index.html">Home</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BangaonInfo.in</span>
+    <span>Tariff rates are indicative. Actual bill depends on WBERC approved tariffs.</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.getElementById('topTime').textContent = new Date().toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+function calcBill() {
+  const u = parseFloat(document.getElementById('un').value)||0;
+  const t = document.getElementById('ct').value;
+  let en = 0;
+  if(t==='dom') {
+    en += Math.min(u,25)*4.85;
+    en += Math.max(0,Math.min(u-25,25))*5.45;
+    en += Math.max(0,Math.min(u-50,50))*6.20;
+    en += Math.max(0,Math.min(u-100,200))*6.90;
+    en += Math.max(0,u-300)*7.45;
+  } else { en = u*7.50; }
+  const fx = t==='dom'?65:120;
+  const du = en*0.08;
+  const tot = en+fx+du;
+  const f = n => '₹'+Math.round(n).toLocaleString('en-IN');
+  document.getElementById('b-en').textContent = f(en);
+  document.getElementById('b-fx').textContent = f(fx);
+  document.getElementById('b-du').textContent = f(du);
+  document.getElementById('b-tot').textContent = f(tot);
+  document.getElementById('b-units').textContent = u;
+}
+calcBi

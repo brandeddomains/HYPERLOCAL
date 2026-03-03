@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Calculator Bangaon | SIP, EMI, Post Office, FD, PPF — Free Tools</title>
+<meta name="description" content="Free finance calculators for Bangaon, WB investors — SIP, EMI, Post Office (PPF/NSC/KVP), FD, PPF calculators with latest 2024-25 rates. বিনিয়োগ ক্যালকুলেটর।">
+<link rel="stylesheet" href="css/design.css">
+<style>
+.range-row { display:flex; justify-content:space-between; font-size:0.73rem; color:var(--ink-light); margin-top:0.3rem; }
+.range-val { font-weight:700; color:var(--saffron); font-family:'JetBrains Mono',monospace; }
+
+.donut-legend { display:flex; gap:1.5rem; justify-content:center; margin-top:1rem; flex-wrap:wrap; }
+.dl-item { display:flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; }
+.dl-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+.rate-table-wrap { overflow-x:auto; margin-top:1.25rem; }
+
+.po-result-area { position:relative; }
+
+.scheme-sel { cursor:pointer; user-select:none; }
+
+.bank-rates { font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item"><span class="dot"></span>RBI Repo Rate: 6.50% | PPF Rate: 7.1% | NSC: 7.7% | SCSS: 8.2%</div>
+    </div>
+    <div class="topbar-right" id="topTime">Loading...</div>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Bangaon<span>Info</span><sup>WB</sup></a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="land-record.html" class="nav-link">🗺️ Land Record</a>
+      <a href="wbsedcl.html" class="nav-link">⚡ WBSEDCL</a>
+      <a href="calculator.html" class="nav-link active">🧮 Calculators</a>
+    </div>
+    <a href="https://groww.in" target="_blank" class="nav-cta">Start Investing →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">🧮 Finance Tools · For Bangaon Investors</div>
+    <h1>Free Financial<br><em>Calculators</em></h1>
+    <p class="hero-sub">SIP, EMI, Post Office, FD, PPF — <strong>সব বিনিয়োগের হিসাব এখানে।</strong><br>Calculate returns, EMIs & savings with latest 2024-25 interest rates.</p>
+    <div class="hero-actions">
+      <a href="#sip" class="btn-hero btn-hero-primary">📈 SIP Calculator</a>
+      <a href="#emi" class="btn-hero btn-hero-secondary">🏠 EMI Calculator</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-icon">📈</span><div><div class="stat-num">SIP</div><div class="stat-label">Mutual Fund Returns</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🏠</span><div><div class="stat-num">EMI</div><div class="stat-label">Loan Calculator</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🏦</span><div><div class="stat-num">Post Office</div><div class="stat-label">NSC, KVP, MIS, SCSS</div></div></div>
+    <div class="stat-item"><span class="stat-icon">🔒</span><div><div class="stat-num">FD / PPF</div><div class="stat-label">Fixed & Long-term</div></div></div>
+  </div>
+</div>
+
+<main>
+<div class="section">
+
+  <!-- CALC TABS -->
+  <div class="calc-tabs reveal">
+    <button class="calc-tab-btn active" onclick="showCalc('sip',this)">📈 SIP</button>
+    <button class="calc-tab-btn" onclick="showCalc('emi',this)">🏠 Loan EMI</button>
+    <button class="calc-tab-btn" onclick="showCalc('postoffice',this)">🏦 Post Office</button>
+    <button class="calc-tab-btn" onclick="showCalc('fd',this)">🔒 Fixed Deposit</button>
+    <button class="calc-tab-btn" onclick="showCalc('ppf',this)">💼 PPF</button>
+  </div>
+
+  <!-- ── SIP ────────────────────────────────────────────────── -->
+  <div class="calc-pane active" id="pane-sip">
+    <div class="tool-card" id="sip">
+      <div class="tool-card-title"><span class="icon-badge">📈</span>SIP Calculator — Mutual Fund Returns</div>
+      <div class="alert alert-info"><span class="alert-icon">ℹ️</span>SIP returns are market-linked. Past performance ≠ future guarantee. For illustration only.</div>
+      <div class="form-group">
+        <label class="form-label">Monthly Investment (₹)</label>
+        <input type="number" id="s-amt" class="form-control" value="5000" oninput="calcSIP()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Expected Annual Return — <span class="range-val" id="s-rate-lbl">12%</span></label>
+        <input type="range" id="s-rate" min="6" max="24" step="0.5" value="12" oninput="document.getElementById('s-rate-lbl').textContent=this.value+'%';calcSIP()">
+        <div class="range-row"><span>6% Conservative</span><span>15% Moderate</span><span>24% Aggressive</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Investment Period — <span class="range-val" id="s-yr-lbl">10 Years</span></label>
+        <input type="range" id="s-yrs" min="1" max="40" value="10" oninput="document.getElementById('s-yr-lbl').textContent=this.value+' Years';calcSIP()">
+        <div class="range-row"><span>1 yr</span><span>20 yrs</span><span>40 yrs</span></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="calcSIP()">Calculate Returns</button>
+    </div>
+
+    <div>
+      <div class="result-panel show" id="sip-res">
+        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:1rem">SIP Returns Summary</div>
+        <div class="result-row"><div class="result-label">Total Invested</div><div class="result-value" id="s-inv">₹—</div></div>
+        <div class="result-row profit"><div class="result-label">Estimated Returns</div><div class="result-value" id="s-ret">₹—</div></div>
+        <div class="result-row highlight"><div class="result-label">Total Corpus</div><div class="result-value" id="s-corp">₹—</div></div>
+        <div class="result-row"><div class="result-label">Wealth Multiple</div><div class="result-value" id="s-mult">—×</div></div>
+        <!-- Donut -->
+        <div class="donut-wrap" style="margin-top:1.5rem">
+          <svg viewBox="0 0 100 100" width="160" height="160">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16"/>
+            <circle id="donut-inv" cx="50" cy="50" r="38" fill="none" stroke="#F0D080" stroke-width="16" stroke-dasharray="239" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle id="donut-ret" cx="50" cy="50" r="38" fill="none" stroke="#4ade80" stroke-width="16" stroke-dasharray="239" stroke-dashoffset="239" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center">
+            <div class="dc-value" id="donut-pct">0%</div>
+            <div class="dc-label">Returns</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:#F0D080"></div>Invested</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#4ade80"></div>Returns</div>
+        </div>
+      </div>
+      <div class="aff-banner" style="margin-top:1.25rem">
+        <div class="aff-icon">🚀</div>
+        <div class="aff-text"><strong>Start SIP — Zero Commission</strong><span>Open free account on Groww or Zerodha. 100% online, no paperwork.</span></div>
+        <a href="https://groww.in" target="_blank" class="aff-btn">Start Free →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EMI ────────────────────────────────────────────────── -->
+  <div class="calc-pane" id="pane-emi">
+    <div class="tool-card" id="emi">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,var(--sky),#1976D2)">🏠</span>Loan EMI Calculator</div>
+      <div class="form-group">
+        <label class="form-label">Loan Type</label>
+        <select id="e-type" class="form-control" onchange="setEMIDef()">
+          <option value="home">Home Loan</option>
+          <option value="personal">Personal Loan</option>
+          <option value="car">Car Loan</option>
+          <option value="gold">Gold Loan</option>
+          <option value="edu">Education Loan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Loan Amount (₹)</label>
+        <input type="number" id="e-amt" class="form-control" value="2000000" oninput="calcEMI()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interest Rate (% p.a.) — <span class="range-val" id="e-rate-lbl">8.5%</span></label>
+        <input type="range" id="e-rate" min="5" max="24" step="0.05" value="8.5" oninput="document.getElementById('e-rate-lbl').textContent=parseFloat(this.value).toFixed(2)+'%';calcEMI()">
+        <div class="range-row"><span>5%</span><span>14%</span><span>24%</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tenure — <span class="range-val" id="e-yr-lbl">20 Years</span></label>
+        <input type="range" id="e-yrs" min="1" max="30" value="20" oninput="document.getElementById('e-yr-lbl').textContent=this.value+' Years';calcEMI()">
+        <div class="range-row"><span>1 yr</span><span>15 yrs</span><span>30 yrs</span></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="calcEMI()">Calculate EMI</button>
+    </div>
+
+    <div>
+      <div class="result-panel show" id="emi-res">
+        <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:1rem">EMI Breakdown</div>
+        <div class="result-row highlight"><div class="result-label">Monthly EMI</div><div class="result-value" id="e-emi">₹—</div></div>
+        <div class="result-row"><div class="result-label">Principal Amount</div><div class="result-value" id="e-pri">₹—</div></div>
+        <div class="result-row loss-val"><div class="result-label">Total Interest</div><div class="result-value" id="e-int">₹—</div></div>
+        <div class="result-row"><div class="result-label">Total Payment</div><div class="result-value" id="e-tot">₹—</div></div>
+        <div class="donut-wrap" style="margin-top:1.5rem">
+          <svg viewBox="0 0 100 100" width="160" height="160">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16"/>
+            <circle id="edonu-pri" cx="50" cy="50" r="38" fill="none" stroke="#F0D080" stroke-width="16" stroke-dasharray="239" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle id="edonu-int" cx="50" cy="50" r="38" fill="none" stroke="#f87171" stroke-width="16" stroke-dasharray="239" stroke-dashoffset="239" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center"><div class="dc-value" id="e-donut-pct">0%</div><div class="dc-label">Interest</div></div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:#F0D080"></div>Principal</div>
+          <div class="dl-item"><div class="dl-dot" style="background:#f87171"></div>Interest</div>
+        </div>
+      </div>
+      <div class="aff-banner" style="margin-top:1.25rem">
+        <div class="aff-icon">🏦</div>
+        <div class="aff-text"><strong>Compare loans from 20+ banks</strong><span>Get lowest interest rate on home, personal & car loans. Free comparison.</span></div>
+        <a href="https://www.bankbazaar.com" target="_blank" class="aff-btn">Compare Now →</a>
+      </div>
+      <!-- BANK RATES -->
+      <div class="tool-card" style="margin-top:1.25rem; padding:1.25rem">
+        <div class="tool-card-title" style="font-size:0.95rem;margin-bottom:1rem"><span class="icon-badge" style="width:28px;height:28px;font-size:0.75rem">📊</span>Current Bank Rates (2024-25)</div>
+        <div class="rate-table-wrap">
+          <table class="data-table bank-rates">
+            <thead><tr><th>Bank</th><th>Home Loan</th><th>Personal</th><th>Car Loan</th></tr></thead>
+            <tbody>
+              <tr><td>SBI</td><td>8.50–10.05%</td><td>11.15–14%</td><td>8.65–9.20%</td></tr>
+              <tr><td>HDFC</td><td>8.75–10.20%</td><td>10.75–15%</td><td>9.00–10%</td></tr>
+              <tr><td>PNB</td><td>8.45–9.80%</td><td>10.40–14%</td><td>8.70–9.35%</td></tr>
+              <tr><td>UCO Bank</td><td>8.45–9.95%</td><td>10.95–14%</td><td>8.70–9.20%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-warn" style="margin-top:0.75rem;font-size:0.75rem"><span class="alert-icon">⚠️</span>Rates are indicative and change frequently.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── POST OFFICE ────────────────────────────────────────── -->
+  <div class="calc-pane" id="pane-postoffice">
+    <div class="tool-card" style="grid-column:1/-1">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,#D4500A,#7B3F00)">🏦</span>Post Office Scheme Calculator — 2024-25 Rates</div>
+      <div class="alert alert-success"><span class="alert-icon">✅</span>Post Office schemes are <strong>100% Government Guaranteed</strong> — safest investment for rural & semi-urban savers.</div>
+      <!-- SCHEME SELECTOR -->
+      <div class="scheme-grid">
+        <div class="scheme-card sel scheme-sel" onclick="selScheme(this,'NSC',7.7,5,'compound')"><div class="sc-icon">📜</div><div class="sc-name">NSC</div><div class="sc-rate">7.70%</div><div class="sc-lock">5 yr lock-in</div></div>
+        <div class="scheme-card scheme-sel" onclick="selScheme(this,'KVP',7.5,9.7,'kisan')"><div class="sc-icon">🌾</div><div class="sc-name">KVP</div><div class="sc-rate">7.50%</div><div class="sc-lock">Doubles in ~9.7 yrs</div></div>
+        <div class="scheme-card scheme-sel" onclick="selScheme(this,'MIS',7.4,5,'monthly')"><div class="sc-icon">📅</div><div class="sc-name">MIS</div><div class="sc-rate">7.40%</div><div class="sc-lock">Monthly income, 5 yrs</div></div>
+        <div class="scheme-card scheme-sel" onclick="selScheme(this,'SCSS',8.2,5,'quarterly')"><div class="sc-icon">👴</div><div class="sc-name">SCSS</div><div class="sc-rate">8.20%</div><div class="sc-lock">Senior Citizens only</div></div>
+        <div class="scheme-card scheme-sel" onclick="selScheme(this,'TD-1Y',6.9,1,'compound')"><div class="sc-icon">⏱️</div><div class="sc-name">TD 1 Year</div><div class="sc-rate">6.90%</div><div class="sc-lock">1 yr time deposit</div></div>
+        <div class="scheme-card scheme-sel" onclick="selScheme(this,'RD',6.7,5,'rd')"><div class="sc-icon">💰</div><div class="sc-name">RD</div><div class="sc-rate">6.70%</div><div class="sc-lock">Recurring 5 yrs</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start">
+        <div>
+          <div class="form-group">
+            <label class="form-label" id="po-lbl">Investment Amount (₹)</label>
+            <input type="number" id="po-amt" class="form-control" value="100000" oninput="calcPO()">
+          </div>
+          <button class="btn btn-primary btn-full" onclick="calcPO()">Calculate Returns</button>
+        </div>
+        <div class="result-panel show" id="po-res">
+          <div class="result-row"><div class="result-label">Scheme</div><div class="result-value" id="po-name">NSC</div></div>
+          <div class="result-row"><div class="result-label">Rate</div><div class="result-value" id="po-ratel">7.70% p.a.</div></div>
+          <div class="result-row"><div class="result-label">Invested</div><div class="result-value" id="po-inv">₹—</div></div>
+          <div class="result-row profit"><div class="result-label">Interest</div><div class="result-value" id="po-int">₹—</div></div>
+          <div class="result-row highlight"><div class="result-label">Maturity</div><div class="result-value" id="po-mat">₹—</div></div>
+          <div class="result-row" id="po-mon-row" style="display:none"><div class="result-label">Monthly/Quarterly</div><div class="result-value" id="po-mon">₹—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="aff-banner" style="grid-column:1/-1;margin-top:0">
+      <div class="aff-icon">🏦</div>
+      <div class="aff-text"><strong>Open Post Office account in Bangaon</strong><span>Visit Bangaon Head Post Office with Aadhaar + PAN + photo. Or open via India Post Payments Bank app.</span></div>
+      <a href="https://ippbonline.com" target="_blank" class="aff-btn">IPPB App →</a>
+    </div>
+  </div>
+
+  <!-- ── FD ─────────────────────────────────────────────────── -->
+  <div class="calc-pane" id="pane-fd">
+    <div class="tool-card" id="fd">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,#7c3aed,#9333ea)">🔒</span>Fixed Deposit Calculator</div>
+      <div class="form-group">
+        <label class="form-label">FD Amount (₹)</label>
+        <input type="number" id="fd-a" class="form-control" value="100000" oninput="calcFD()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interest Rate (% p.a.) — <span class="range-val" id="fd-rl">7.0%</span></label>
+        <input type="range" id="fd-r" min="4" max="10" step="0.1" value="7" oninput="document.getElementById('fd-rl').textContent=parseFloat(this.value).toFixed(1)+'%';calcFD()">
+        <div class="range-row"><span>4%</span><span>7%</span><span>10%</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tenure</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+          <input type="number" id="fd-y" class="form-control" value="2" placeholder="Years" oninput="calcFD()">
+          <input type="number" id="fd-m" class="form-control" value="0" placeholder="Months" min="0" max="11" oninput="calcFD()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Compounding Frequency</label>
+        <select id="fd-fr" class="form-control" onchange="calcFD()">
+          <option value="4">Quarterly (Standard)</option>
+          <option value="12">Monthly</option>
+          <option value="2">Half-Yearly</option>
+          <option value="1">Yearly</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="calcFD()">Calculate Maturity</button>
+    </div>
+
+    <div>
+      <div class="result-panel show" id="fd-res">
+        <div class="result-row"><div class="result-label">Principal</div><div class="result-value" id="fd-pri">₹—</div></div>
+        <div class="result-row profit"><div class="result-label">Interest Earned</div><div class="result-value" id="fd-int">₹—</div></div>
+        <div class="result-row highlight"><div class="result-label">Maturity Amount</div><div class="result-value" id="fd-mat">₹—</div></div>
+        <div class="result-row"><div class="result-label">Effective Yield</div><div class="result-value" id="fd-yld">—%</div></div>
+      </div>
+      <div class="tool-card" style="margin-top:1.25rem;padding:1.25rem">
+        <div class="tool-card-title" style="font-size:0.9rem;margin-bottom:1rem"><span class="icon-badge" style="width:28px;height:28px;font-size:0.75rem">📊</span>FD Rates 2024-25</div>
+        <table class="data-table bank-rates">
+          <thead><tr><th>Bank</th><th>1 Yr</th><th>2 Yr</th><th>5 Yr</th><th>Sr.Citizen</th></tr></thead>
+          <tbody>
+            <tr><td>SBI</td><td>6.80%</td><td>7.00%</td><td>6.50%</td><td>+0.50%</td></tr>
+            <tr><td>HDFC</td><td>6.60%</td><td>7.00%</td><td>7.00%</td><td>+0.50%</td></tr>
+            <tr><td>Post Office TD</td><td>6.90%</td><td>7.00%</td><td>7.50%</td><td>SCSS 8.20%</td></tr>
+            <tr><td>Bandhan Bank</td><td>7.85%</td><td>8.05%</td><td>7.25%</td><td>+0.50%</td></tr>
+          </tbody>
+        </table>
+        <div class="alert alert-info" style="margin-top:0.75rem;font-size:0.75rem"><span class="alert-icon">ℹ️</span>FD insured by DICGC up to ₹5 Lakh per bank.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PPF ─────────────────────────────────────────────────── -->
+  <div class="calc-pane" id="pane-ppf">
+    <div class="tool-card" id="ppf">
+      <div class="tool-card-title"><span class="icon-badge" style="background:linear-gradient(135deg,var(--forest),var(--forest-mid))">💼</span>PPF Calculator — Public Provident Fund</div>
+      <div class="alert alert-success"><span class="alert-icon">✅</span>PPF is <strong>EEE Category</strong> — investment, interest, and maturity are ALL tax-free. Best long-term tax-saving. Lock-in: 15 years.</div>
+      <div class="form-group">
+        <label class="form-label">Yearly Investment (₹) — Max ₹1,50,000/year</label>
+        <input type="number" id="ppf-a" class="form-control" value="150000" max="150000" oninput="calcPPF()">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PPF Rate (%) — Current: <span class="range-val">7.1%</span></label>
+        <input type="range" id="ppf-r" min="6" max="9" step="0.05" value="7.1" oninput="calcPPF()">
+        <div class="range-row"><span>6%</span><span id="ppf-rl" style="color:var(--saffron);font-weight:700;font-family:'JetBrains Mono',monospace">7.1%</span><span>9%</span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration (Years) — Min 15 years</label>
+        <input type="range" id="ppf-y" min="15" max="50" value="15" oninput="document.getElementById('ppf-yl').textContent=this.value+' Years';calcPPF()">
+        <div class="range-row"><span>15 yrs</span><span id="ppf-yl" style="color:var(--saffron);font-weight:700;font-family:'JetBrains Mono',monospace">15 Years</span><span>50 yrs</span></div>
+      </div>
+      <button class="btn btn-forest btn-full" onclick="calcPPF()">Calculate PPF Corpus</button>
+    </div>
+
+    <div>
+      <div class="result-panel show" id="ppf-res">
+        <div class="result-row"><div class="result-label">Total Invested</div><div class="result-value" id="ppf-inv">₹—</div></div>
+        <div class="result-row profit"><div class="result-label">Interest Earned</div><div class="result-value" id="ppf-int">₹—</div></div>
+        <div class="result-row highlight"><div class="result-label">Maturity Corpus</div><div class="result-value" id="ppf-mat">₹—</div></div>
+        <div class="result-row" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:0.5rem;padding-top:0.75rem"><div class="result-label">Tax Saved (30% bracket)</div><div class="result-value" id="ppf-tax" style="color:#67e8f9">₹—</div></div>
+      </div>
+      <div class="aff-banner" style="margin-top:1.25rem">
+        <div class="aff-icon">💼</div>
+        <div class="aff-text"><strong>Open PPF Online via SBI YONO</strong><span>Open PPF without visiting branch. Or walk into Bangaon Post Office with Aadhaar + PAN.</span></div>
+        <a href="https://retail.onlinesbi.sbi" target="_blank" class="aff-btn">Open PPF →</a>
+      </div>
+      <div class="alert alert-info" style="margin-top:1rem"><span class="alert-icon">ℹ️</span>PPF minimum deposit: ₹500/year | Maximum: ₹1,50,000/year. Account can be opened at any Post Office or SBI/PNB branch.</div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand"><span class="logo-footer">Bangaon<span>Info</span></span><p>Free finance calculators for Bangaon and West Bengal investors. Based on latest 2024-25 interest rates.</p></div>
+    <div class="footer-col"><h4>Calculators</h4><a href="#sip">SIP Returns</a><a href="#emi">Loan EMI</a><a href="#postoffice">Post Office</a><a href="#fd">FD Maturity</a><a href="#ppf">PPF Corpus</a></div>
+    <div class="footer-col"><h4>Invest Online</h4><a href="https://groww.in" target="_blank">Groww ↗</a><a href="https://zerodha.com" target="_blank">Zerodha ↗</a><a href="https://www.paisabazaar.com" target="_blank">Paisabazaar ↗</a></div>
+    <div class="footer-col"><h4>Site</h4><a href="index.html">Home</a><a href="land-record.html">Land Records</a><a href="wbsedcl.html">WBSEDCL</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BangaonInfo.in</span>
+    <span>Disclaimer: Calculators are illustrative only. Not SEBI registered. Not financial advice.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('topTime').textContent = new Date().toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+// ── UI ────────────────────────────────────────────────────────
+function showCalc(n,btn){
+  document.querySelectorAll('.calc-tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.calc-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane-'+n).classList.add('active');
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+const I = id => document.getElementById(id);
+const fmtINR = n => '₹'+Math.round(n).toLocaleString('en-IN');
+const fmtCr = n => n>=10000000?(n/10000000).toFixed(2)+' Cr' : n>=100000?(n/100000).toFixed(2)+' L' : fmtINR(n);
+
+function updateDonut(circleId, pct) {
+  const c = 2*Math.PI*38; // circumference
+  const offset = c * (1 - pct/100);
+  I(circleId).setAttribute('stroke-dashoffset', offset.toFixed(2));
+}
+
+// ── SIP ───────────────────────────────────────────────────────
+function calcSIP(){
+  const P = +I('s-amt').value||0;
+  const r = +I('s-rate').value/100/12;
+  const n = +I('s-yrs').value*12;
+  const corpus = P*((Math.pow(1+r,n)-1)/r)*(1+r);
+  const inv = P*n; const ret = corpus-inv;
+  I('s-inv').textContent = fmtINR(inv);
+  I('s-ret').textContent = fmtCr(ret);
+  I('s-corp').textContent = fmtCr(corpus);
+  I('s-mult').textContent = (corpus/inv).toFixed(2)+'×';
+  const retPct = Math.min((ret/corpus*100),100);
+  const invPct = 100-retPct;
+  updateDonut('donut-inv', invPct);
+  updateDonut('donut-ret', retPct);
+  // offset the returns arc
+  const C = 2*Math.PI*38;
+  I('donut-ret').setAttribute('stroke-dashoffset', (C*(1-retPct/100)+C*invPct/100).toFixed(2));
+  I('donut-pct').textContent = retPct.toFixed(0)+'%';
+}
+
+// ── EMI ───────────────────────────────────────────────────────
+const emiDef = {home:[2000000,8.5,20],personal:[500000,12,5],car:[700000,9,7],gold:[100000,9,2],edu:[1000000,9.5,10]};
+function setEMIDef(){
+  const d=emiDef[I('e-type').value];
+  I('e-amt').value=d[0]; I('e-rate').value=d[1]; I('e-rate-lbl').textContent=d[1]+'%';
+  I('e-yrs').value=d[2]; I('e-yr-lbl').textContent=d[2]+' Years';
+  calcEMI();
+}
+function calcEMI(){
+  const P=+I('e-amt').value||0;
+  const r=+I('e-rate').value/100/12;
+  const n=+I('e-yrs').value*12;
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const tot=emi*n; const int=tot-P;
+  I('e-emi').textContent=fmtINR(emi);
+  I('e-pri').textContent=fmtINR(P);
+  I('e-int').textContent=fmtCr(int);
+  I('e-tot').textContent=fmtCr(tot);
+  const intPct = int/tot*100;
+  const priPct = 100-intPct;
+  const C=2*Math.PI*38;
+  I('edonu-pri').setAttribute('stroke-dashoffset',(C*intPct/100).toFixed(2));
+  I('edonu-int').setAttribute('stroke-dashoffset',(C*(1-intPct/100)+C*priPct/100).toFixed(2));
+  I('e-donut-pct').textContent=intPct.toFixed(0)+'%';
+}
+
+// ── POST OFFICE ───────────────────────────────────────────────
+let po = {name:'NSC',rate:7.7,years:5,type:'compound'};
+function selScheme(el,name,rate,years,type){
+  document.querySelectorAll('.scheme-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  po={name,rate,years,type};
+  I('po-name').textContent=name;
+  I('po-ratel').textContent=rate+'% p.a.';
+  I('po-lbl').textContent = type==='rd'?'Monthly Deposit (₹)':'Investment Amount (₹)';
+  calcPO();
+}
+function calcPO(){
+  const amt=+I('po-amt').value||0;
+  const r=po.rate/100;
+  let mat=0, inv=amt, int=0, mon=0;
+  if(po.type==='compound'){
+    mat=amt*Math.pow(1+r,po.years); int=mat-amt;
+  } else if(po.type==='kisan'){
+    const y=Math.log(2)/Math.log(1+r);
+    mat=amt*2; int=amt; // doubles
+  } else if(po.type==='monthly'){
+    mon=amt*r/12; int=mon*po.years*12; mat=amt; inv=amt;
+  } else if(po.type==='quarterly'){
+    mon=amt*r/4; int=mon*po.years*4; mat=amt; inv=amt;
+  } else if(po.type==='rd'){
+    const n=po.years*12; const rM=r/12;
+    mat=amt*(Math.pow(1+rM,n)-1)/rM*(1+rM);
+    inv=amt*n; int=mat-inv;
+  }
+  I('po-inv').textContent=fmtINR(inv);
+  I('po-int').textContent=fmtCr(int);
+  I('po-mat').textContent=fmtCr(mat+(po.type==='monthly'||po.type==='quarterly'?amt:0));
+  const mr=I('po-mon-row');
+  if(po.type==='monthly'||po.type==='quarterly'){
+    mr.style.display='flex';
+    I('po-mon').textContent=fmtINR(mon)+(po.type==='quarterly'?' /quarter':' /month');
+  } else { mr.style.display='none'; }
+}
+
+// ── FD ────────────────────────────────────────────────────────
+function calcFD(){
+  const P=+I('fd-a').value||0;
+  const r=+I('fd-r').value/100;
+  const y=+I('fd-y').value||0;
+  const m=+I('fd-m').value||0;
+  const n=+I('fd-fr').value;
+  const t=y+m/12;
+  const mat=P*Math.pow(1+r/n,n*t);
+  const int=mat-P;
+  const yld=(Math.pow(1+r/n,n)-1)*100;
+  I('fd-pri').textContent=fmtINR(P);
+  I('fd-int').textContent=fmtCr(int);
+  I('fd-mat').textContent=fmtCr(mat);
+  I('fd-yld').textContent=yld.toFixed(2)+'%';
+}
+
+// ── PPF ───────────────────────────────────────────────────────
+function calcPPF(){
+  const yr=+I('ppf-a').value||0;
+  const r=+I('ppf-r').value/100;
+  const y=+I('ppf-y').value||15;
+  I('ppf-rl').textContent=I('ppf-r').value+'%';
+  let bal=0;
+  for(let i=0;i<y;i++) bal=(bal+yr)*(1+r);
+  const inv=yr*y; const int=bal-inv;
+  I('ppf-inv').textContent=fmtINR(inv);
+  I('ppf-int').textContent=fmtCr(int);
+  I('ppf-mat').textContent=fmtCr(bal);
+  I('ppf-tax').textContent=fmtINR(inv*0.30);
+}
+
+// Init
+calcSIP(); calcEMI(); calcPO(); calcFD(); calcPPF();
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
